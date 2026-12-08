@@ -1,4 +1,4 @@
-# VIBEMACHINE WAVE EDITION 1.4.3 para M-VAVE FM-1
+# VIBEMACHINE WAVE EDITION 1.4.4 para M-VAVE FM-1
 
 La versión sintetizador de VIBEMACHINE: un groovebox de **3 pistas de sintetizador simultáneas** (sin batería), con el mismo secuenciador de patterns, modo SONG, PERFORM, rack de 11 efectos y sincronía MIDI que la BEAT EDITION. La interfaz está en inglés.
 

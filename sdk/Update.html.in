@@ -465,7 +465,7 @@ button{border-radius:7px;background:#223039;border-color:#3b4b54;color:#d6e3e6;f
       attemptUpdater=updater;
       const device=await updater.connect({force:$('force-update').checked,signal}); connected=true;same=!!device.same;migration=!!device.migration;forceSuggested=migration;
       $('device-identity').textContent=device.identity;
-      status(pkg.kind==='stock'&&device.identity==='FM-1_015'?'已连接原厂 V15，可恢复出厂音色。':migration?'已识别设备和当前固件；迁移请点击“启用强制烧录并重新连接”。':same?'已是当前版本，无需更新。':$('force-update').checked?'已连接；开始强制烧录前将再次确认设备和兼容风险。':device.resume?'已连接升级模式，可继续写入这个版本':'已连接 FM1，可开始更新');
+      status(pkg.kind==='stock'&&device.identity==='FM-1_015'?'已连接原厂 V15，可恢复出厂音色。':device.other&&!same?'已连接其他固件，可直接安装此固件。':migration?'已识别设备和当前固件；迁移请点击“启用强制烧录并重新连接”。':same?'已是当前版本，无需更新。':$('force-update').checked?'已连接；开始强制烧录前将再次确认设备和兼容风险。':device.resume?'已连接升级模式，可继续写入这个版本':'已连接 FM1，可开始更新');
       connectionNotice=undefined;
     }catch(error){connectionNotice={message:error.message,failed:true};showConnectionDetails(attemptUpdater?.diagnostics);forceSuggested=error.code==='FIRMWARE_MISMATCH';FM1I18n.text($('error'),error.message);status('尚未连接');if(error.identity)$('device-identity').textContent=error.identity;}
     finally{await endConnection(attempt);busy=false;enable();}
@@ -687,6 +687,7 @@ button{border-radius:7px;background:#223039;border-color:#3b4b54;color:#d6e3e6;f
     if(busy||finishingUpdate||!connected||migration||same||!$('backup').checked)return;
     const force=$('force-update').checked;
     if(pkg.kind==='stock'&&!confirm(FM1I18n.t('确认恢复原厂 V15 和 128 个出厂音色？四个音色库会被覆盖，Open 项目与采样可能被清除。已是 V15 时只恢复音色。当前设备：')+updater.identity))return;
+    if(!force&&pkg.kind!=='stock'&&updater.mode==='legacy'&&!confirm(FM1I18n.t('将用此固件替换设备上的当前固件：')+updater.identity))return;
     if(force&&pkg.kind!=='stock'&&!confirm(FM1I18n.t('确认强制烧录？当前设备：')+updater.identity+'\n\n'+FM1I18n.t('警告：可能与设备不兼容，可能丢失数据或无法开机，需要专用工具恢复。仅当确认目标设备为 FM1 并接受风险时继续。')))return;
     busy=true;writing=true;enable();FM1I18n.text($('error'),'');
     let completed=false;

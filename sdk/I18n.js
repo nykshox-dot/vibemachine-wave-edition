@@ -251,6 +251,8 @@
   "SEQ 的 MIDI TRACK 页：K1 选 SEQ／ARP 的 LOCAL／BOTH／MIDI 输出，K2 选输出通道，K3 选端口，K4 开关 KEY OUT。MIDI ROUTING 页：K1 为 LOCAL，K2 为 CLK OUT，K3 选 THRU IN，K4 选 THRU OUT。SYNC 页 K4 选时钟来源。这些偏好独立于工程；网页仅预览，不向实际 MIDI 端口外发，实机请通过机身设置。": "On SEQ MIDI TRACK, K1 selects LOCAL / BOTH / MIDI for SEQ/ARP, K2 selects the output channel, K3 selects ports and K4 toggles KEY OUT. On MIDI ROUTING, K1 is LOCAL, K2 is CLK OUT, K3 selects THRU IN and K4 selects THRU OUT. SYNC K4 selects the clock source. These preferences are separate from projects. The browser previews them without sending to external MIDI ports; configure the instrument on its panel.",
   "LCD 数值直接编辑": "Edit LCD values directly",
   "启用强制烧录并重新连接": "Enable force flash and reconnect",
+  "已连接其他固件，可直接安装此固件。": "Connected to another firmware. You can install this firmware over it directly.",
+  "将用此固件替换设备上的当前固件：": "This replaces the firmware now on the device: ",
   "设备已识别；请开启强制烧录并重新连接": "Device recognized. Enable force flash and reconnect before migrating.",
   "已识别设备和当前固件；迁移请点击“启用强制烧录并重新连接”。": "Device and current firmware recognized. To migrate, click Enable force flash and reconnect.",
   "MIDI 端口过多，请断开不相关设备后重试": "Too many MIDI ports. Disconnect unrelated devices and try again.",

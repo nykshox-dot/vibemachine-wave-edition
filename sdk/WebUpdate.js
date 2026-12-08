@@ -290,8 +290,11 @@
         if(this.identity===this.pkg.loaderIdentity || (force && /^ota-/i.test(this.identity))) {
           this.mode='loader';return {resume:true,identity:this.identity};
         }
+        // Another firmware (stock V15, Felucca-based, other community builds):
+        // they all answer the same USB-MIDI update request, so VIBEMACHINE
+        // installs over them directly through its own bundled loader.
         if(!force && this.identity!==this.pkg.product && !openIdentity(this.identity)) {
-          this.mode='migration';return {identity:this.identity,migration:true};
+          this.mode='legacy';return {identity:this.identity,other:true};
         }
         // Stock V15 exposes the vendor identity and request-driven updater,
         // but has no Official Open capability command. Recognition is not an
@@ -306,11 +309,10 @@
           // capability reply requires explicit migration, never a silent flash.
           // Malformed replies and disconnected ports remain errors.
           if(error.code!=='TIMEOUT' || this.link.lost)throw error;
-          if(!force){this.mode='migration';return {identity:this.identity,migration:true};}
-          this.mode='legacy';return {resume:false,identity:this.identity,legacy:true};
+          this.mode='legacy';return {resume:false,identity:this.identity,legacy:true,other:!force};
         }
         if(!force && cap.family!==this.pkg.family) {
-          this.mode='migration';return {identity:this.identity,migration:true};
+          this.mode='legacy';return {identity:this.identity,other:true};
         }
         check(cap.state===0,'设备正在处理另一次升级');
         this.mode='tagged';this.family=cap.family;
