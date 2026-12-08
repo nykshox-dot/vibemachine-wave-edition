@@ -20,7 +20,7 @@ Full manual (Spanish): [WAVE_EDITION.md](WAVE_EDITION.md)
 
 ## Build
 
-Windows: `COMPILAR.bat` builds `VIBEMACHINE-WAVE.fwsc`; `CREAR_INSTALADOR.bat` builds a web installer. Firmware identity: `FM-1_8624520`.
+Windows: `COMPILAR.bat` builds `VIBEMACHINE-WAVE.fwsc`; `CREAR_INSTALADOR.bat` builds a web installer. Firmware identity: `FM-1_8962452`.
 
 ## Notes
 
