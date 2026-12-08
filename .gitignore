@@ -2,3 +2,4 @@ build/
 *.fwsc
 !sdk/firmware/*.fwsc
 *-Instalador.html
+!firmware/*.fwsc
