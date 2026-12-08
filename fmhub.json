@@ -8,5 +8,6 @@
   ],
   "image": "docs/card.png",
   "color": "#FF4FB8",
-  "sounds": "own"
+  "sounds": "own",
+  "verify": "hub-65cefff0"
 }
