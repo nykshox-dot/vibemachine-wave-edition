@@ -6,6 +6,11 @@ La versión sintetizador de VIBEMACHINE: un groovebox de **3 pistas de sintetiza
 
 Pistas: **BASS, LEAD y KEYS** (acordes o arpegios). Los nombres son solo de referencia: **cada pista puede cargar cualquiera de los 40 sonidos** y editarlo entero.
 
+## Novedades 1.4.4
+
+- **Se instala encima de cualquier otro firmware.** El instalador web (`CREAR_INSTALADOR.bat`) reconoce si el FM-1 tiene el original V15 u otro firmware de la comunidad y lo reemplaza directamente, sin activar el "force flash". Solo pide confirmar. El otro firmware tiene que aceptar actualizaciones por USB-MIDI, como todos los del hub.
+- **Identidad propia para The Firmware Hub: FM-1_8962452.**
+
 ## Novedades 1.4.3
 
 - **Skin por defecto: PINK (rosado).** Se aplica la primera vez que se enciende; si ya tenías una skin guardada, la mantiene (se cambia en SETTINGS → THEME).
